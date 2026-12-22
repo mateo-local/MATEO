@@ -1,0 +1,25 @@
+PySide6>=6.7,<7
+requests>=2.32,<3
+# Mínimo 2.32 (antes 2.31): 2.32 introdujo `get_connection_with_tls_context`,
+# la ruta que usa `send()` y que sobrescribe `_AdaptadorSeguro`. El
+# adaptador además cubre la ruta antigua `get_connection` de 2.31, pero el
+# mínimo subido deja la ruta moderna como la normal (véase
+# `services/websearch.py`, V-05 problema A).
+psutil>=5.9,<8
+pypdf>=4.0,<7
+python-docx>=1.1,<2
+openpyxl>=3.1,<4
+fpdf2>=2.7,<3
+pyttsx3>=2.90,<3
+
+# Opcional, solo para quien use MATEO como bot de Discord
+# (`python -m services.bot --discord`). Comentado para no romper la
+# instalación normal: sin discord.py el bot de Discord avisa y no arranca,
+# pero el resto de la app funciona igual.
+# discord.py>=2.3,<3
+# Telegram no necesita librería extra: usa la Bot API con `requests`, que ya
+# está arriba (`python -m services.bot --telegram`).
+# [1.7.30] Respaldo cifrado AES-256-GCM + PBKDF2 (services/respaldo_cifrado.py).
+# Versión fijada: es la misma rueda verificada por SHA-256 en
+# services/descarga_ruedas.py (plan B si un build no la empaquetara).
+cryptography==44.0.3

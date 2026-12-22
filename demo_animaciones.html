@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Animaciones de MATEO</title>
+<link rel="stylesheet" href="ui/web/style_demo.css">
+<style>
+  body {
+    min-height: 100vh;
+    padding: 40px 24px 80px;
+    background:
+      radial-gradient(900px 560px at 72% -18%, rgba(58,119,232,.13), transparent 62%),
+      radial-gradient(700px 480px at 18% 105%, rgba(25,169,130,.075), transparent 66%),
+      var(--bg);
+  }
+  .wrap { max-width: 860px; margin: 0 auto; }
+  .wrap > header { margin-bottom: 34px; }
+  .wrap > header p { color: var(--muted); font-size: 14px; margin-top: 8px; }
+  .wrap > header h1 { font-size: 26px; letter-spacing: -.02em; }
+  .case {
+    margin-bottom: 18px; padding: 18px 20px 22px;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: color-mix(in srgb, var(--panel) 92%, transparent);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.045), 0 14px 34px rgba(0,0,0,.13);
+  }
+  .case > h2 { font-size: 12px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .case .message { margin: 0; }
+  .case .suggest { grid-template-columns: repeat(3, 1fr); margin: 0; }
+  .case .suggest button { min-height: 74px; }
+  .case .answer { min-height: 22px; }
+  .replay {
+    float: right; border: 1px solid var(--line); background: var(--soft);
+    color: var(--text); border-radius: 8px; padding: 5px 11px; font-size: 12px; cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Animaciones de MATEO</h1>
+    <p>Las mismas clases del producto, sin la app alrededor. Cada caso se repite en bucle; el botón lo reinicia a mano.</p>
+  </header>
+
+  <section class="case" data-caso="mensaje">
+    <button class="replay" onclick="repetir(this)">Repetir</button>
+    <h2>Mensaje que entra</h2>
+    <div class="message assistant">
+      <div class="mini-logo">M</div>
+      <div class="message-body">
+        <div class="message-name">MATEO</div>
+        <div class="answer">Así aparece cada respuesta: sube ocho píxeles y se funde en 260 ms.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" data-caso="cascada">
+    <button class="replay" onclick="repetir(this)">Repetir</button>
+    <h2>Bienvenida en cascada</h2>
+    <div class="suggest">
+      <button><span class="suggest-icon">＋</span><b>Crear algo</b><small>De una idea a un plan claro</small><em>↗</em></button>
+      <button><span class="suggest-icon">↗</span><b>Resolver</b><small>Entiende el problema y actúa</small><em>↗</em></button>
+      <button><span class="suggest-icon">◌</span><b>Entender</b><small>Aprende sin complicaciones</small><em>↗</em></button>
+    </div>
+  </section>
+
+  <section class="case" data-caso="pensando">
+    <button class="replay" onclick="repetir(this)">Repetir</button>
+    <h2>El modelo está pensando</h2>
+    <div class="message assistant">
+      <div class="mini-logo">M</div>
+      <div class="message-body">
+        <div class="message-name">MATEO</div>
+        <div class="answer"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" data-caso="cursor">
+    <button class="replay" onclick="repetir(this)">Repetir</button>
+    <h2>Escribiendo en streaming</h2>
+    <div class="message assistant">
+      <div class="mini-logo">M</div>
+      <div class="message-body">
+        <div class="message-name">MATEO</div>
+        <div class="answer streaming">El texto va llegando y el cursor marca dónde está el final.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="case" data-caso="toast">
+    <button class="replay" onclick="repetir(this)">Repetir</button>
+    <h2>Aviso</h2>
+    <div class="toast show" style="position:static;transform:none;opacity:1">Contexto guardado. Se aplicará al reiniciar el motor.</div>
+  </section>
+</div>
+
+<script>
+  function repetir(boton) {
+    const caso = boton.closest('.case');
+    const cuerpo = caso.querySelector('.message, .suggest, .toast');
+    if (!cuerpo) return;
+    const clon = cuerpo.cloneNode(true);
+    cuerpo.replaceWith(clon);
+  }
+  // En bucle: cada 3,2 s se reinicia cada caso, escalonado.
+  document.querySelectorAll('.case').forEach((caso, i) => {
+    setInterval(() => {
+      const boton = caso.querySelector('.replay');
+      if (boton) repetir(boton);
+    }, 3200 + i * 220);
+  });
+</script>
+</body>
+</html>

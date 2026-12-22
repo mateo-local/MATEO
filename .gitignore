@@ -1,0 +1,51 @@
+# Entorno y dependencias
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Compilación
+build/
+dist/
+*.spec
+
+# Datos locales que nunca deben subirse al repositorio
+data/
+*.db
+*.db-wal
+*.db-shm
+*.gguf
+*.sha256
+audit.jsonl
+settings.json
+snapshots/
+eco_chats.json
+
+# Modelos y motor: se descargan, no se versionan
+models/*.gguf
+models/*.dll
+runtime/llama-server
+runtime/llama-server.exe
+runtime/*.dll
+runtime/*.exe
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store
+*.log
+
+# Node / frontend
+node_modules/
+ui/react/node_modules/
+
+# Secretos y entorno
+.env
+.env.*
+!.env.example
+*.key
+*.pem
