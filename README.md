@@ -93,7 +93,7 @@ corre en CPU. Windows 10/11 64 bits; ~300 MB la app + el modelo que elijas.
 ### Desde el código fuente
 
 ```bat
-git clone https://github.com/TU-USUARIO/MATEO.git
+git clone https://github.com/mateo-local/MATEO.git
 cd MATEO
 instalar.bat
 ejecutar.bat
