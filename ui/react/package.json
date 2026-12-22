@@ -1,0 +1,24 @@
+{
+  "name": "mateo-ui",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "description": "Interfaz de MATEO: React 19 + Framer Motion sobre el puente QWebChannel",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "framer-motion": "^12.23.12",
+    "lucide-react": "1.88.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.7.0",
+    "luaparse": "^0.3.1",
+    "puppeteer-core": "^25.16.0",
+    "vite": "^7.1.5"
+  }
+}
