@@ -85,7 +85,7 @@ corre en CPU. Windows 10/11 64 bits; ~300 MB la app + el modelo que elijas.
 
 ### Portable (recomendada)
 
-1. Descarga `MATEO_1.7.66_Portable.zip` desde **Releases**.
+1. Descarga **[MATEO_1.7.66_Portable.zip](https://drive.google.com/file/d/1bbTVvz1AEDqdQUqdvDdCfzmkKuQxH4-I/view?usp=drivesdk)** (285 MB).
 2. Descomprímelo donde quieras.
 3. Ejecuta **`MATEO.exe`**. Sin instalar nada.
 4. Pulsa **«Descargar el modelo ligero y empezar»**.
