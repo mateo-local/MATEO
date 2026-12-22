@@ -1,0 +1,12 @@
+name: Proponer una idea
+description: Una mejora o función nueva para MATEO
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: Tu idea
+      description: ¿Qué quieres que haga MATEO y para qué te sirve?
+    validations:
+      required: true
